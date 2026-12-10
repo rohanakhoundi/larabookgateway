@@ -183,6 +183,20 @@ return [
         'callback-url' => '/',
         'currency' => 'IRR', // IRR | IRT
     ],
+    //--------------------------------
+    // SnappPay gateway
+    // Amounts passed to price() stay in Rial unless currency is T/IRT/TOMAN.
+    //--------------------------------
+    'snapppay' => [
+        'base-url' => 'https://api.snapppay.ir/',
+        'client-id' => '',
+        'client-secret' => '',
+        'username' => '',
+        'password' => '',
+        'callback-url' => '/',
+        'currency' => 'R', // R = Rial, T/IRT/TOMAN = Toman (multiplied by 10)
+        'default-category' => 'GENERAL',
+    ],
     //-------------------------------
     // Proxy settings
     // first of all this settings read from config folder of app (serivces.php) if it was not exist read from below
