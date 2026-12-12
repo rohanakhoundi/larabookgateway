@@ -30,6 +30,7 @@ use Larabookir\Gateway\Thawani\Thawani;
 use Larabookir\Gateway\Zibal\Zibal;
 use Larabookir\Gateway\Dornapal\Dornapal;
 use Larabookir\Gateway\Snapppay\Snapppay;
+use Larabookir\Gateway\Torobpay\Torobpay;
 
 class GatewayResolver
 {
@@ -44,7 +45,7 @@ class GatewayResolver
 	/**
 	 * Keep current port driver
 	 *
-	 * @var Mellat|Saman|Sadad|Zarinpal|Payline|JahanPay|Parsian|Pay|Saderat|Saderatnew|Idpay|Alfacoins|Payping|Plisio|Bazarpay|Thawani|Digipay|Paypal|Stripe|Zibal|Dornapal|Snapppay
+	 * @var Mellat|Saman|Sadad|Zarinpal|Payline|JahanPay|Parsian|Pay|Saderat|Saderatnew|Idpay|Alfacoins|Payping|Plisio|Bazarpay|Thawani|Digipay|Paypal|Stripe|Zibal|Dornapal|Snapppay|Torobpay
 	 */
 	protected $port;
 
@@ -72,7 +73,7 @@ class GatewayResolver
 	public function getSupportedPorts()
 	{
 		return [Enum::MELLAT, Enum::SADAD, Enum::ZARINPAL, Enum::PAYLINE, Enum::JAHANPAY, Enum::PARSIAN, Enum::PASARGAD, Enum::SAMAN, Enum::PAY, Enum::SADERAT, Enum::SADERATNEW, Enum::IDPAY, Enum::ALFACOINS, Enum::PAYPING, Enum::PLISIO, Enum::BAZARPAY, Enum::THAWANI,
-        Enum::DIGIPAY, Enum::STRIPE, Enum::PAYPAL, Enum::ZIBAL, Enum::DORNAPAL, Enum::SNAPPPAY];
+        Enum::DIGIPAY, Enum::STRIPE, Enum::PAYPAL, Enum::ZIBAL, Enum::DORNAPAL, Enum::SNAPPPAY, Enum::TOROBPAY];
 	}
 
 	/**
@@ -215,6 +216,8 @@ class GatewayResolver
             $name = Enum::DORNAPAL;
         }elseif ($port InstanceOf Snapppay){
             $name = Enum::SNAPPPAY;
+        }elseif ($port InstanceOf Torobpay){
+            $name = Enum::TOROBPAY;
         }elseif ($port InstanceOf Digipay) {
             $name = Enum::DIGIPAY;
         }elseif(in_array(strtoupper($port),$this->getSupportedPorts())){

@@ -29,6 +29,7 @@ If you encounter any bugs or issues, please inform us by creating an [issue](htt
 19. Zibal
 20. Dornapal
 21. SnappPay
+22. TorobPay
 
 ## 🛠️ Installation
 
